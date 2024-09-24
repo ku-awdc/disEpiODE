@@ -18,7 +18,12 @@ kernels <- list(
 )
 kernels <- kernels["halfnormal"]
 
-expand_grid(PatchSize = 10^seq(0, -3, by = -0.01), GridType = c("square", "triangle"), middle = c(FALSE, TRUE)) %>%
+expand_grid(
+  PatchSize = 
+    seq_cellarea(min_cellarea = 0.001, max_cellarea = 0.01, n = 4) %>%
+    head(-1) %>%  
+    c(seq_cellarea(min_cellarea = 0.01, max_cellarea = 1, precision = 0.01)),
+  GridType = c("square", "triangle"), middle = c(FALSE, TRUE)) %>%
   rowwise() %>%
   group_split() %>%
   pblapply(function(x) {
@@ -51,11 +56,10 @@ results |>
     middle = fct(as.character(middle)),
     middle = fct_recode(middle, corner = "FALSE", middle = "TRUE")
   ) %>%
-#   mutate(Rotate_label = str_c(Rotate, "\u00B0")) %>%
   # mutate(Rotate_label = expression(Rotate ~ degree)) %>%
   filter(Area == "Population") |>
   ggplot(aes(x = PatchSize, y = Time, col = middle)) +
-  geom_line() +
+  geom_step() +
   scale_x_log10_rev() +
   theme_reverse_arrow_x() +
   facet_grid(GridType ~ Kernel) +
@@ -66,7 +70,7 @@ results |>
   labs(x = "Patch Size") +
   ggpubr::labs_pubr(15) +
   ggpubr::theme_pubr(15) +
-theme(
+    theme(
       strip.placement = "outside",
       # axis.text = element_blank(),
       # axis.ticks = element_blank(),
