@@ -50,12 +50,12 @@ seq_voronoi <- function(landscape, n = 100, border_offset = 0, verbose = FALSE, 
     identity()
 
   #' sort such that they are ordered by closeness to landscape centroid
-  all_points[
-    all_points %>%
-      # TODO: make this point a parameter
-      st_distance(y = st_point(c(0.5, 0.5))) %>%
-      order(),
-  ]
+  # all_points[
+  #   all_points %>%
+  #     # TODO: make this point a parameter
+  #     st_distance(y = st_point(c(0.5, 0.5))) %>%
+  #     order(),
+  # ]
 
   remaining_points <- seq_len(length(all_points))
   used_points <- integer()
@@ -77,16 +77,16 @@ seq_voronoi <- function(landscape, n = 100, border_offset = 0, verbose = FALSE, 
       length(remaining_points),
       size = 1, 
       replace = FALSE
-      ,prob = {
-        remaining_points_to_voronoi_idx <- st_intersects(all_points[remaining_points, ], current_voronoi) %>% purrr::flatten_int()
-        weight_distance_to_centroid <- st_distance(all_points[remaining_points, ], st_centroid(current_voronoi)[remaining_points_to_voronoi_idx,], by_element = TRUE)
-        weight_distance_to_centroid <- exp(-weight_distance_to_centroid)
-        weight_voronoi_area <- st_area(current_voronoi)[remaining_points_to_voronoi_idx]
+      # ,prob = {
+      #   remaining_points_to_voronoi_idx <- st_intersects(all_points[remaining_points, ], current_voronoi) %>% purrr::flatten_int()
+      #   weight_distance_to_centroid <- st_distance(all_points[remaining_points, ], st_centroid(current_voronoi)[remaining_points_to_voronoi_idx,], by_element = TRUE)
+      #   weight_distance_to_centroid <- exp(-weight_distance_to_centroid)
+      #   weight_voronoi_area <- st_area(current_voronoi)[remaining_points_to_voronoi_idx]
 
-        # the `weight_distance_to_centroid` does not make sense on its own
-        # weight_voronoi_area
-        weight_distance_to_centroid + weight_voronoi_area
-      }
+      #   # the `weight_distance_to_centroid` does not make sense on its own
+      #   # weight_voronoi_area
+      #   weight_distance_to_centroid + weight_voronoi_area
+      # }
     )
     next_point <- remaining_points[next_point_id]
     used_points <- append(used_points, next_point)

@@ -83,11 +83,13 @@ p_grid_plot +
   geom_sf(data = seq_voronoi_grids[[25]], fill = NA)
 
 # ggsave(
-#   filename = "figures/091_voronoi_farm_grid_plot.svg",
+#   filename = "figures/091_voronoi_farm_grid_plot_no_sorting.svg",
 #   device = svglite::svglite,
-#   # width = 13 * .9,
-#   # height = 8 * .7
-#   width = 8, height = 8
+# #   # width = 13 * .9,
+# #   # height = 8 * .7
+# #   width = 8, height = 8
+#     width = 10,
+#     height = 8,
 # )
 
 
@@ -127,7 +129,7 @@ p_plot_across <- results |>
   # mutate(Rotate_label = expression(Rotate ~ degree)) %>%
   filter(Area == "Population") |>
   ggplot(aes(y = Time, col = Kernel)) +
-  geom_line() +
+  geom_step() +
   scale_x_log10_rev() +
   theme_reverse_arrow_x() +
   # facet_grid(Kernel~.) +
@@ -147,12 +149,12 @@ p_plot_across <- results |>
   theme(legend.position = "bottom") +
   NULL
 
-p_plot_across +
-  aes(PatchSize) # median
+# p_plot_across +
+#   aes(PatchSize) # median
 
-p_plot_across +
-  aes(PatchSizeMean) +
-  labs(x = "(mean) Patch Size")
+# p_plot_across +
+#   aes(PatchSizeMean) +
+#   labs(x = "Mean Patch Size")
 
 # p_plot_across +
 #   aes(PatchSizeMin)
@@ -160,13 +162,22 @@ p_plot_across +
 # p_plot_across +
 #   aes(PatchSizeMax)
 
+p_plot_across +
+  aes(PatchSizeMean) +
+  labs(x = "Mean Patch Size")
 
-saveRDS(seq_voronoi_grids, "091_voronoi_sequences_weight_area.rds")
-saveRDS(results, "091_voronoi_sequence_results_weight_area.rds")
+saveRDS(seq_voronoi_grids, "091_voronoi_sequences_no_weight_no_sorting.rds")
+saveRDS(results, "091_voronoi_sequence_results_no_weight_no_sorting.rds")
 
-# ggsave(
-#   filename = "figures/091_voronoi_tau_plot.svg",
-#   device = svglite::svglite,
-#   width = 13 * .9,
-#   height = 8 * .7
-# )
+# saveRDS(seq_voronoi_grids, "091_voronoi_sequences_no_weight.rds")
+# saveRDS(results, "091_voronoi_sequence_results_no_weight.rds")
+
+# saveRDS(seq_voronoi_grids, "091_voronoi_sequences_weight_area.rds")
+# saveRDS(results, "091_voronoi_sequence_results_weight_area.rds")
+
+ggsave(
+  filename = "figures/091_voronoi_tau_plot_no_weight_no_sorting.svg",
+  device = svglite::svglite,
+  width = 13 * .9,
+  height = 8 * .7
+)
